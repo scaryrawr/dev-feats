@@ -1,0 +1,17 @@
+{
+  "non_root": {
+    "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+    "remoteUser": "vscode",
+    "features": {
+      "rex": {}
+    }
+  },
+  "alpine": {
+    "build": {
+      "dockerfile": "Dockerfile"
+    },
+    "features": {
+      "rex": {}
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Rex",
+  "id": "rex",
+  "version": "1.0.0",
+  "description": "Installs Rex and starts a personal server whenever the dev container starts",
+  "options": {
+    "channel": {
+      "type": "string",
+      "enum": ["stable", "preview", "snapshot"],
+      "default": "stable",
+      "description": "Rex release channel to install."
+    }
+  },
+  "postStartCommand": ["rex", "server", "start"],
+  "installsAfter": ["ghcr.io/devcontainers/features/common-utils"]
+}

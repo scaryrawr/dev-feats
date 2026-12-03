@@ -42,6 +42,28 @@ Installs the [Zig](https://ziglang.org/) programming language - a general-purpos
 
 - `version` (string): Zig version to install. Defaults to master. (example: `0.15.2`)
 
+### `rex`
+
+Installs [Rex](https://www.superlogical.com/rex/) and starts a personal server
+as the remote user whenever the dev container or Codespace starts. No systemd
+or forwarded port is required.
+
+```jsonc
+{
+    "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+    "features": {
+        "ghcr.io/scaryrawr/dev-feats/rex:1": {}
+    }
+}
+```
+
+#### Options
+
+- `channel` (string): Rex release channel: `stable` (default), `preview`, or `snapshot`.
+
+See the [Rex feature notes](src/rex/NOTES.md) for SSH connection instructions
+and supported platforms.
+
 ## Usage
 
 To use these features in your dev container:
