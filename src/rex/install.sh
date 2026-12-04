@@ -58,7 +58,7 @@ cp "$feature_dir/codespaces-env.fish" /etc/fish/conf.d/rex-codespaces.fish
 chmod 644 /etc/profile.d/rex-codespaces.sh /etc/fish/conf.d/rex-codespaces.fish
 
 case "$ID" in
-debian | ubuntu) zshenv=/etc/zsh/zshenv ;;
+debian | ubuntu | alpine) zshenv=/etc/zsh/zshenv ;;
 *) zshenv=/etc/zshenv ;;
 esac
 mkdir -p "$(dirname "$zshenv")"

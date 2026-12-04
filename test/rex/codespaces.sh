@@ -25,7 +25,7 @@ write_secrets() {
         printf 'first\nsecond' | base64 | tr -d '\n'
         printf '\nREX_TEST_TRAILING_NEWLINES='
         printf 'first\nsecond\n\n' | base64 | tr -d '\n'
-        printf '\nREX_TEST_EMPTY=\ninvalid-key=aWdub3JlZA==\nno-equals-sign\nREX_TEST_END='
+        printf '\nREX_TEST_EMPTY=\nREX_TEST_INVALID=%s\ninvalid-key=aWdub3JlZA==\nno-equals-sign\nREX_TEST_END=' 'cGFydGlhbA==%%%'
         printf 'last line' | base64 | tr -d '\n'
     } | sudo tee "$secrets" >/dev/null
 }
@@ -42,13 +42,14 @@ for shell in bash zsh; do
             test -z "${GITHUB_TOKEN+x}"
 SH
     check "$shell loads fresh credentials and literal values" \
-        env -u SSH_CONNECTION REX_BLOCK=block:test GITHUB_TOKEN=stale "$shell" -l <<'SH'
+        env -u SSH_CONNECTION REX_BLOCK=block:test GITHUB_TOKEN=stale REX_TEST_INVALID=unchanged "$shell" -l <<'SH'
             test "$GITHUB_TOKEN" = not-a-real-token &&
             test "$GITHUB_CODESPACE_TOKEN" = not-a-real-codespace-token &&
             test "$REX_TEST_VALUE" = "$REX_TEST_EXPECTED_LITERAL" &&
             test "$REX_TEST_MULTILINE" = "$REX_TEST_EXPECTED_MULTILINE" &&
             test "$REX_TEST_TRAILING_NEWLINES" = "$REX_TEST_EXPECTED_TRAILING_NEWLINES" &&
             test "${REX_TEST_EMPTY+x}" = x && test -z "$REX_TEST_EMPTY" &&
+            test "$REX_TEST_INVALID" = unchanged &&
             test "$REX_TEST_END" = "last line"
 SH
     env -u SSH_CONNECTION REX_BLOCK=block:test "$shell" -xlc '
@@ -62,11 +63,13 @@ check "Fish leaves non-Rex shells unchanged" \
     env -u REX_BLOCK -u SSH_CONNECTION -u GITHUB_TOKEN fish -c 'not set -q GITHUB_TOKEN'
 
 fish_environment() {
-    env -u SSH_CONNECTION REX_BLOCK=block:test GITHUB_TOKEN=stale fish <<'FISH'
+    env -u SSH_CONNECTION REX_BLOCK=block:test GITHUB_TOKEN=stale REX_TEST_INVALID=unchanged fish <<'FISH'
 test "$GITHUB_TOKEN" = not-a-real-token; or exit 1
 test "$GITHUB_CODESPACE_TOKEN" = not-a-real-codespace-token; or exit 1
 test "$REX_TEST_VALUE" = "$REX_TEST_EXPECTED_LITERAL"; or exit 1
 test "$REX_TEST_MULTILINE" = "$REX_TEST_EXPECTED_MULTILINE"; or exit 1
+test "$REX_TEST_TRAILING_NEWLINES" = "$REX_TEST_EXPECTED_TRAILING_NEWLINES"; or exit 1
+test "$REX_TEST_INVALID" = unchanged; or exit 1
 test "$REX_TEST_END" = 'last line'; or exit 1
 set -q REX_TEST_EMPTY; and test -z "$REX_TEST_EMPTY"
 FISH
