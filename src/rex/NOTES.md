@@ -13,6 +13,26 @@ Run `rex server status` to check the server or `rex server logs --follow` to
 view its logs. Stopping a Codespace stops the server and its running processes.
 Rebuild the container to install the latest release from the selected channel.
 
+## Codespaces environment
+
+The feature installs startup hooks for Bash login shells, Zsh, and Fish.
+Inside Rex terminals, these read the current Codespaces-managed environment
+from `/workspaces/.codespaces/shared/.env-secrets`, just as Codespaces' SSH
+integration does. This provides GitHub authentication and the credentials
+used by Codespaces' Git commit-signing helper without copying local tokens,
+storing credential values in configuration, or disabling Git signing.
+
+The hooks are installed system-wide at image build time, so they also work
+for non-root remote users and with custom `ZDOTDIR` or `XDG_CONFIG_HOME`.
+They do nothing outside Rex or when the Codespaces environment file is absent.
+Each new shell reads fresh values; existing terminals need a new shell.
+Fish-managed PATH entries retain their priority.
+
+No login shell, account, sudo policy, or personal shell startup file is changed.
+Other shells are not currently integrated. Commands launched with
+`--shell=none` bypass shell startup and these hooks. Passing credentials to
+the server at startup alone would not refresh them for later terminals.
+
 ## Connecting to a Codespace
 
 The server listens only on a local Unix socket. It does not expose a TCP port

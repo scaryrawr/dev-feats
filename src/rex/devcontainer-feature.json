@@ -1,8 +1,8 @@
 {
   "name": "Rex",
   "id": "rex",
-  "version": "1.0.0",
-  "description": "Installs Rex and starts a personal server whenever the dev container starts",
+  "version": "1.1.0",
+  "description": "Installs Rex, prepares Codespaces shell environments, and starts a personal server whenever the dev container starts",
   "options": {
     "channel": {
       "type": "string",
