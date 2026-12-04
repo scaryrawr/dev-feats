@@ -9,7 +9,8 @@ if [ -n "${REX_BLOCK:-}" ] && [ -r /workspaces/.codespaces/shared/.env-secrets ]
         case "$_rex_codespaces_line" in *=*) ;; *) continue ;; esac
         _rex_codespaces_key=${_rex_codespaces_line%%=*}
         case "$_rex_codespaces_key" in ''|[0-9]*|*[!a-zA-Z0-9_]*) continue ;; esac
-        if _rex_codespaces_value=$(printf '%s' "${_rex_codespaces_line#*=}" | base64 -d); then
+        if _rex_codespaces_value=$(printf '%s' "${_rex_codespaces_line#*=}" | base64 -d && printf '.'); then
+            _rex_codespaces_value=${_rex_codespaces_value%.}
             export "$_rex_codespaces_key=$_rex_codespaces_value"
         fi
     done < /workspaces/.codespaces/shared/.env-secrets

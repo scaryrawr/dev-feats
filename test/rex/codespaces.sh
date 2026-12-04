@@ -23,6 +23,8 @@ write_secrets() {
         printf '%s' "a=b \$literal" | base64 | tr -d '\n'
         printf '\nREX_TEST_MULTILINE='
         printf 'first\nsecond' | base64 | tr -d '\n'
+        printf '\nREX_TEST_TRAILING_NEWLINES='
+        printf 'first\nsecond\n\n' | base64 | tr -d '\n'
         printf '\nREX_TEST_EMPTY=\ninvalid-key=aWdub3JlZA==\nno-equals-sign\nREX_TEST_END='
         printf 'last line' | base64 | tr -d '\n'
     } | sudo tee "$secrets" >/dev/null
@@ -31,6 +33,7 @@ write_secrets() {
 write_secrets not-a-real-token
 export REX_TEST_EXPECTED_LITERAL="a=b \$literal"
 export REX_TEST_EXPECTED_MULTILINE=$'first\nsecond'
+export REX_TEST_EXPECTED_TRAILING_NEWLINES=$'first\nsecond\n\n'
 
 check "server runs as the remote user" env REX_AUTOSTART=0 rex ls
 for shell in bash zsh; do
@@ -44,6 +47,7 @@ SH
             test "$GITHUB_CODESPACE_TOKEN" = not-a-real-codespace-token &&
             test "$REX_TEST_VALUE" = "$REX_TEST_EXPECTED_LITERAL" &&
             test "$REX_TEST_MULTILINE" = "$REX_TEST_EXPECTED_MULTILINE" &&
+            test "$REX_TEST_TRAILING_NEWLINES" = "$REX_TEST_EXPECTED_TRAILING_NEWLINES" &&
             test "${REX_TEST_EMPTY+x}" = x && test -z "$REX_TEST_EMPTY" &&
             test "$REX_TEST_END" = "last line"
 SH
