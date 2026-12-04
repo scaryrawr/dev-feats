@@ -1,4 +1,12 @@
 {
+  "codespaces": {
+    "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+    "remoteUser": "vscode",
+    "onCreateCommand": "sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends fish",
+    "features": {
+      "rex": {}
+    }
+  },
   "non_root": {
     "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
     "remoteUser": "vscode",

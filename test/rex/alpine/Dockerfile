@@ -1,3 +1,3 @@
 FROM alpine:3.21
 
-RUN apk add --no-cache bash
+RUN apk add --no-cache bash zsh

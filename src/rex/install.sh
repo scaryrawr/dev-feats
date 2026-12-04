@@ -50,3 +50,24 @@ installer="$(mktemp)"
 trap 'rm -f "$installer"' EXIT
 curl -fsSL https://pkgs.superlogical.com/rex/install.sh -o "$installer"
 sh "$installer" --tarball --channel "$REX_CHANNEL"
+
+feature_dir="$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)"
+mkdir -p /etc/profile.d /etc/fish/conf.d
+cp "$feature_dir/codespaces-env.sh" /etc/profile.d/rex-codespaces.sh
+cp "$feature_dir/codespaces-env.fish" /etc/fish/conf.d/rex-codespaces.fish
+chmod 644 /etc/profile.d/rex-codespaces.sh /etc/fish/conf.d/rex-codespaces.fish
+
+case "$ID" in
+debian | ubuntu | alpine) zshenv=/etc/zsh/zshenv ;;
+*) zshenv=/etc/zshenv ;;
+esac
+mkdir -p "$(dirname "$zshenv")"
+if ! grep -Fxq '# Rex devcontainer: Codespaces environment for Rex terminals.' "$zshenv" 2>/dev/null; then
+    cat >> "$zshenv" <<'ZSH'
+
+# Rex devcontainer: Codespaces environment for Rex terminals.
+if [ -r /etc/profile.d/rex-codespaces.sh ]; then
+    . /etc/profile.d/rex-codespaces.sh
+fi
+ZSH
+fi
