@@ -7,7 +7,7 @@ Installs Rex, prepares Codespaces shell environments, and starts a personal serv
 
 ```json
 "features": {
-    "ghcr.io/scaryrawr/dev-feats/rex:1": {}
+    "ghcr.io/scaryrawr/dev-feats/rex:2": {}
 }
 ```
 
@@ -54,7 +54,12 @@ the server at startup alone would not refresh them for later terminals.
 
 ## Connecting to a Codespace
 
-The server listens only on a local Unix socket. It does not expose a TCP port
+This feature automatically installs the
+[`sshd` feature](https://github.com/devcontainers/features/tree/main/src/sshd)
+as a required dependency, which starts an SSH server when the container starts.
+You do not need to list `sshd` separately in your dev container configuration.
+
+The Rex server listens only on a local Unix socket. It does not expose a TCP port
 or allow anonymous network access. Use Rex's
 [recommended SSH transport](https://www.superlogical.com/rex/docs/linux/remote-access#ssh)
 to connect.
@@ -78,8 +83,9 @@ In Rex for Mac, choose **Add Remote Host...** and enter
 
 ## Supported platforms
 
-Debian, Ubuntu, Fedora, RHEL, and Alpine Linux on x86-64 or ARM64.
-Rex requires glibc 2.26 or later, or musl on Alpine 3.21 or later.
+Debian and Ubuntu on x86-64 or ARM64, with glibc 2.26 or later.
+Starting with version 2, the required `sshd` feature limits support to these
+distributions; Fedora, RHEL, and Alpine are no longer supported.
 
 
 ---

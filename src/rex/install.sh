@@ -34,14 +34,8 @@ debian | ubuntu)
     apt-get install -y --no-install-recommends curl ca-certificates tar gzip
   fi
   ;;
-fedora | rhel)
-  dnf install -y --setopt=install_weak_deps=False curl ca-certificates tar gzip
-  ;;
-alpine)
-  apk add --no-cache curl ca-certificates tar gzip
-  ;;
 *)
-  echo "Error: Unsupported distribution '$ID'. Use Debian, Ubuntu, Fedora, RHEL, or Alpine." >&2
+  echo "Error: Unsupported distribution '$ID'. Use Debian or Ubuntu." >&2
   exit 1
   ;;
 esac
@@ -57,10 +51,7 @@ cp "$feature_dir/codespaces-env.sh" /etc/profile.d/rex-codespaces.sh
 cp "$feature_dir/codespaces-env.fish" /etc/fish/conf.d/rex-codespaces.fish
 chmod 644 /etc/profile.d/rex-codespaces.sh /etc/fish/conf.d/rex-codespaces.fish
 
-case "$ID" in
-debian | ubuntu | alpine) zshenv=/etc/zsh/zshenv ;;
-*) zshenv=/etc/zshenv ;;
-esac
+zshenv=/etc/zsh/zshenv
 mkdir -p "$(dirname "$zshenv")"
 if ! grep -Fxq '# Rex devcontainer: Codespaces environment for Rex terminals.' "$zshenv" 2>/dev/null; then
     cat >> "$zshenv" <<'ZSH'
