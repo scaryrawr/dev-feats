@@ -45,14 +45,15 @@ Installs the [Zig](https://ziglang.org/) programming language - a general-purpos
 ### `rex`
 
 Installs [Rex](https://www.superlogical.com/rex/) and starts a personal server
-as the remote user whenever the dev container or Codespace starts. No systemd
-or forwarded port is required.
+as the remote user whenever the dev container or Codespace starts. Automatically
+includes the SSH server feature; supports Debian and Ubuntu. No systemd
+or forwarded port is required for Codespaces.
 
 ```jsonc
 {
     "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
     "features": {
-        "ghcr.io/scaryrawr/dev-feats/rex:1": {}
+        "ghcr.io/scaryrawr/dev-feats/rex:2": {}
     }
 }
 ```

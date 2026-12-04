@@ -13,13 +13,5 @@
     "features": {
       "rex": {}
     }
-  },
-  "alpine": {
-    "build": {
-      "dockerfile": "Dockerfile"
-    },
-    "features": {
-      "rex": {}
-    }
   }
 }
