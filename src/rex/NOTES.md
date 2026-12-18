@@ -35,10 +35,23 @@ the server at startup alone would not refresh them for later terminals.
 
 ## Connecting to a Codespace
 
-This feature automatically installs the
-[`sshd` feature](https://github.com/devcontainers/features/tree/main/src/sshd)
-as a required dependency, which starts an SSH server when the container starts.
-You do not need to list `sshd` separately in your dev container configuration.
+Rex does not install an SSH server itself, so you can choose one. Add either
+SSH server feature alongside Rex; Rex installs after whichever you use:
+
+- [`ghcr.io/scaryrawr/dev-feats/sshd:1`](https://github.com/scaryrawr/dev-feats/tree/main/src/sshd)
+  supports Debian, Ubuntu, Fedora, and RHEL.
+- [`ghcr.io/devcontainers/features/sshd:1`](https://github.com/devcontainers/features/tree/main/src/sshd)
+  supports Debian and Ubuntu.
+
+```json
+"features": {
+    "ghcr.io/scaryrawr/dev-feats/sshd:1": {},
+    "ghcr.io/scaryrawr/dev-feats/rex:3": {}
+}
+```
+
+If no SSH server is installed, the build prints a warning. Rex still works
+inside the container, but you cannot connect to it over SSH.
 
 The Rex server listens only on a local Unix socket. It does not expose a TCP port
 or allow anonymous network access. Use Rex's
@@ -64,6 +77,7 @@ In Rex for Mac, choose **Add Remote Host...** and enter
 
 ## Supported platforms
 
-Debian and Ubuntu on x86-64 or ARM64, with glibc 2.26 or later.
-Starting with version 2, the required `sshd` feature limits support to these
-distributions; Fedora, RHEL, and Alpine are no longer supported.
+Debian, Ubuntu, Fedora, and RHEL on x86-64 or ARM64, with glibc 2.26 or later.
+Version 2 automatically installed the official `sshd` feature and supported
+only Debian and Ubuntu. Starting with version 3, add an SSH server feature
+yourself, as shown above.
