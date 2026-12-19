@@ -11,6 +11,23 @@
     "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
     "remoteUser": "vscode",
     "features": {
+      "ghcr.io/devcontainers/features/sshd:1": {},
+      "rex": {}
+    }
+  },
+  "fedora_sshd": {
+    "image": "fedora:latest",
+    "remoteUser": "vscode",
+    "features": {
+      "ghcr.io/devcontainers/features/common-utils:2": {},
+      "sshd": {},
+      "rex": {}
+    }
+  },
+  "rhel_sshd": {
+    "image": "registry.access.redhat.com/ubi9/ubi",
+    "features": {
+      "sshd": {},
       "rex": {}
     }
   }

@@ -34,8 +34,21 @@ debian | ubuntu)
     apt-get install -y --no-install-recommends curl ca-certificates tar gzip
   fi
   ;;
+fedora | rhel)
+  packages=""
+  for tool in curl tar gzip; do
+    command -v "$tool" >/dev/null 2>&1 || packages="$packages $tool"
+  done
+  rpm -q ca-certificates >/dev/null 2>&1 || packages="$packages ca-certificates"
+  if [ -n "$packages" ]; then
+    package_manager=dnf
+    command -v dnf >/dev/null 2>&1 || package_manager=microdnf
+    # shellcheck disable=SC2086
+    "$package_manager" install -y --setopt=install_weak_deps=0 $packages
+  fi
+  ;;
 *)
-  echo "Error: Unsupported distribution '$ID'. Use Debian or Ubuntu." >&2
+  echo "Error: Unsupported distribution '$ID'. Use Debian, Ubuntu, Fedora, or RHEL." >&2
   exit 1
   ;;
 esac
@@ -51,7 +64,10 @@ cp "$feature_dir/codespaces-env.sh" /etc/profile.d/rex-codespaces.sh
 cp "$feature_dir/codespaces-env.fish" /etc/fish/conf.d/rex-codespaces.fish
 chmod 644 /etc/profile.d/rex-codespaces.sh /etc/fish/conf.d/rex-codespaces.fish
 
-zshenv=/etc/zsh/zshenv
+case "$ID" in
+debian | ubuntu) zshenv=/etc/zsh/zshenv ;;
+*) zshenv=/etc/zshenv ;;
+esac
 mkdir -p "$(dirname "$zshenv")"
 if ! grep -Fxq '# Rex devcontainer: Codespaces environment for Rex terminals.' "$zshenv" 2>/dev/null; then
     cat >> "$zshenv" <<'ZSH'
@@ -61,4 +77,13 @@ if [ -r /etc/profile.d/rex-codespaces.sh ]; then
     . /etc/profile.d/rex-codespaces.sh
 fi
 ZSH
+fi
+
+if [ ! -x /usr/sbin/sshd ] && ! command -v sshd >/dev/null 2>&1; then
+  cat >&2 <<'MSG'
+Warning: No SSH server is installed. Rex works inside the container, but
+connecting to it over SSH requires one. Add ghcr.io/scaryrawr/dev-feats/sshd:1
+(Debian, Ubuntu, Fedora, RHEL) or ghcr.io/devcontainers/features/sshd:1
+(Debian, Ubuntu) to your dev container features.
+MSG
 fi

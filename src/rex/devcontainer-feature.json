@@ -1,7 +1,7 @@
 {
   "name": "Rex",
   "id": "rex",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "Installs Rex, prepares Codespaces shell environments, and starts a personal server whenever the dev container starts",
   "options": {
     "channel": {
@@ -11,9 +11,10 @@
       "description": "Rex release channel to install."
     }
   },
-  "dependsOn": {
-    "ghcr.io/devcontainers/features/sshd:1": {}
-  },
   "postStartCommand": ["rex", "server", "start"],
-  "installsAfter": ["ghcr.io/devcontainers/features/common-utils"]
+  "installsAfter": [
+    "ghcr.io/devcontainers/features/common-utils",
+    "ghcr.io/devcontainers/features/sshd",
+    "ghcr.io/scaryrawr/dev-feats/sshd"
+  ]
 }

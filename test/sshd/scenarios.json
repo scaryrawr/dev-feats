@@ -1,0 +1,50 @@
+{
+  "rhel_8": {
+    "image": "registry.access.redhat.com/ubi8/ubi",
+    "features": {
+      "sshd": {}
+    }
+  },
+  "rhel_9": {
+    "image": "registry.access.redhat.com/ubi9/ubi",
+    "features": {
+      "sshd": {}
+    }
+  },
+  "rhel_10": {
+    "image": "registry.access.redhat.com/ubi10/ubi",
+    "features": {
+      "sshd": {}
+    }
+  },
+  "rhel_minimal": {
+    "image": "registry.access.redhat.com/ubi9/ubi-minimal",
+    "features": {
+      "sshd": {}
+    }
+  },
+  "fedora_non_root": {
+    "image": "fedora:latest",
+    "remoteUser": "vscode",
+    "features": {
+      "ghcr.io/devcontainers/features/common-utils:2": {},
+      "sshd": {}
+    }
+  },
+  "sshd_with_default_gateway_ports": {
+    "image": "ubuntu:noble",
+    "features": {
+      "sshd": {
+        "gatewayPorts": "no"
+      }
+    }
+  },
+  "sshd_with_pinned_gateway_ports_clientspecified": {
+    "image": "ubuntu:noble",
+    "features": {
+      "sshd": {
+        "gatewayPorts": "clientspecified"
+      }
+    }
+  }
+}

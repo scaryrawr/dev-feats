@@ -15,15 +15,13 @@ jobs:
         features:
           - bun
           - rex
+          - sshd
           - zig
         baseImage:
           - debian:latest
           - fedora:latest
           - ubuntu:latest
           - mcr.microsoft.com/devcontainers/base:ubuntu
-        exclude:
-          - features: rex
-            baseImage: fedora:latest
     steps:
       - uses: actions/checkout@v4
 
@@ -41,6 +39,7 @@ jobs:
         features:
           - bun
           - rex
+          - sshd
           - zig
     steps:
       - uses: actions/checkout@v4
